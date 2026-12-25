@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- مهم جداً لصور فيسبوك CDN -->
+<meta name="referrer" content="no-referrer">
+<title>صاحبة السعادة | فخامة تليق بذوقك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ الأساسيات ============ */
+:root{
+  --royal:#0e0c0a; --royal-2:#14110e; --charcoal:#221d18;
+  --champagne:#f7f2e8; --paper:#fffdf8;
+  --gold:#c9a24b; --gold-l:#e9cd86; --gold-d:#9a7530;
+  --muted:#7d756b; --line:#e6dccb;
+  --grad-gold:linear-gradient(115deg,#b88a3b 0%,#e9cd86 45%,#c9a24b 60%,#9a7530 100%);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--champagne);color:var(--royal);font-family:'Cairo',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+img{max-width:100%}
+::selection{background:var(--gold);color:var(--royal)}
+::-webkit-scrollbar{width:9px}
+::-webkit-scrollbar-track{background:#efe7d9}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:6px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ============ عناصر مشتركة ============ */
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:6%}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:3px;color:var(--gold-d)}
+.eyebrow.light{color:var(--gold-l)}
+h1,h2,h3{margin:0}
+.sec-title{font-family:'Amiri',serif;font-weight:700;font-size:clamp(34px,4vw,52px);line-height:1.35;margin-top:10px}
+.sec-desc{color:var(--muted);font-size:14px;line-height:2;margin:10px 0 0}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 46px}
+
+.btn-gold{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 30px;border:0;border-radius:999px;cursor:pointer;
+  background:var(--grad-gold);background-size:200% 100%;
+  color:#141210;font-weight:700;font-size:13.5px;
+  box-shadow:0 12px 30px -12px rgba(201,162,75,.55);
+  transition:transform .25s,box-shadow .25s;animation:shimmer 5s linear infinite;
+}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 18px 38px -12px rgba(201,162,75,.7)}
+@keyframes shimmer{0%{background-position:0 0}100%{background-position:200% 0}}
+.btn-ghost{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 28px;border:1px solid rgba(201,162,75,.55);border-radius:999px;
+  color:var(--gold-l);font-size:13.5px;font-weight:600;background:transparent;cursor:pointer;
+  transition:.25s;
+}
+.btn-ghost:hover{background:rgba(201,162,75,.12);border-color:var(--gold-l)}
+.icon{width:18px;height:18px;flex:none}
+
+/* ============ شريط الإعلان ============ */
+.topbar{
+  background:#0a0807;color:var(--gold-l);text-align:center;
+  font-size:12px;letter-spacing:.6px;padding:9px 14px;
+  border-bottom:1px solid rgba(201,162,75,.18);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+
+/* ============ الناف بار ============ */
+.nav{
+  position:sticky;top:0;z-index:40;
+  background:rgba(14,12,10,.86);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(201,162,75,.18);
+  transition:background .3s,box-shadow .3s;
+}
+.nav.scrolled{background:rgba(10,8,7,.96);box-shadow:0 14px 40px -18px rgba(0,0,0,.6)}
+.nav-inner{max-width:1280px;margin-inline:auto;padding-inline:5%;height:78px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{
+  width:52px;height:52px;border-radius:50%;position:relative;flex:none;
+  border:2px solid var(--gold);overflow:hidden;
+  background:linear-gradient(150deg,#2b241a,#0e0c0a);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 18px rgba(201,162,75,.35);
+}
+.brand-logo svg{width:26px;height:26px;stroke:var(--gold-l);fill:none}
+.brand-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.brand-name{font-family:'Amiri',serif;font-weight:700;font-size:24px;color:var(--gold-l);line-height:1.1}
+.brand-sub{display:block;font-family:'Playfair Display',serif;font-size:9.5px;letter-spacing:3.5px;color:rgba(201,162,75,.75);direction:ltr}
+.links{display:flex;gap:32px;font-size:13.5px}
+.links a{color:rgba(247,242,232,.82);position:relative;padding-block:4px;transition:color .25s}
+.links a::after{content:'';position:absolute;bottom:0;right:0;width:0;height:1px;background:var(--gold-l);transition:width .3s}
+.links a:hover{color:var(--gold-l)}
+.links a:hover::after{width:100%}
+.nav-cta{padding:10px 22px;font-size:12.5px}
+.menu-btn{display:none;background:none;border:0;color:var(--gold-l);cursor:pointer;padding:6px}
+.menu-btn svg{width:26px;height:26px;stroke:var(--gold-l)}
+
+/* ============ الهيرو ============ */
+.hero{
+  position:relative;color:var(--champagne);overflow:hidden;
+  background:
+    radial-gradient(900px 500px at 12% -5%, rgba(201,162,75,.16), transparent 60%),
+    radial-gradient(700px 500px at 95% 110%, rgba(201,162,75,.10), transparent 60%),
+    linear-gradient(180deg,#120f0c 0%,#0e0c0a 100%);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;opacity:.05;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero-inner{
+  position:relative;z-index:1;max-width:1200px;margin-inline:auto;
+  padding:74px 6% 88px;display:grid;grid-template-columns:1.05fr .95fr;
+  gap:44px;align-items:center;min-height:calc(100vh - 112px);
+}
+.hero h1{
+  font-family:'Amiri',serif;font-weight:700;
+  font-size:clamp(52px,7.6vw,100px);line-height:1.18;margin:20px 0 16px;
+}
+.hero h1 em{
+  font-style:normal;background:var(--grad-gold);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 24px rgba(201,162,75,.28));
+}
+.hero-sub{color:#cfc5b3;font-size:15px;line-height:2.15;max-width:460px;margin:0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero-note{margin-top:30px;font-size:12px;color:#b7ac9a;letter-spacing:.4px}
+.hero-note b{color:var(--gold-l)}
+
+.hero-visual{position:relative;display:flex;justify-content:center;padding:26px 0}
+.hero-visual::before{
+  content:'';position:absolute;width:480px;height:480px;border-radius:50%;
+  background:radial-gradient(circle, rgba(201,162,75,.26), transparent 65%);
+  top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;
+}
+.arch{
+  position:relative;width:min(420px,80vw);aspect-ratio:3/4;
+  border-radius:999px 999px 24px 24px;
+  border:1px solid rgba(201,162,75,.65);
+  outline:1px solid rgba(201,162,75,.22);outline-offset:10px;
+  overflow:hidden;z-index:1;
+  background:linear-gradient(170deg,#2a231b,#0e0c0a);
+  box-shadow:0 50px 90px -40px rgba(0,0,0,.75), 0 0 60px -20px rgba(201,162,75,.25);
+}
+.arch-ph{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:10px;color:var(--gold-l);z-index:0;
+}
+.arch-ph svg{width:46px;height:46px;fill:var(--gold)}
+.arch-ph span{font-family:'Amiri',serif;font-size:22px;letter-spacing:1px}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;transition:transform 6s ease}
+.arch:hover img{transform:scale(1.05)}
+
+.stamp-wrap{position:absolute;top:-16px;right:-10px;width:118px;height:118px;z-index:5}
+.stamp-spin{position:absolute;inset:0;animation:spin 26s linear infinite}
+.stamp-spin svg{width:100%;height:100%;overflow:visible}
+.stamp-spin text{fill:var(--gold-l);font-family:'Playfair Display',serif;font-size:10px;letter-spacing:1.6px}
+.stamp-core{
+  position:absolute;inset:30px;border-radius:50%;
+  border:1px solid rgba(201,162,75,.55);background:rgba(14,12,10,.88);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 22px rgba(201,162,75,.3);
+}
+.stamp-core svg{width:26px;height:26px;fill:var(--gold)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.float-card{
+  position:absolute;right:-14px;bottom:38px;z-index:6;
+  display:flex;align-items:center;gap:10px;
+  background:rgba(14,12,10,.92);border:1px solid rgba(201,162,75,.5);
+  border-radius:14px;padding:12px 16px;backdrop-filter:blur(8px);
+  box-shadow:0 24px 50px -20px rgba(0,0,0,.7);
+  animation:floaty 6s ease-in-out infinite;
+}
+.float-card svg{width:24px;height:24px;fill:var(--gold)}
+.float-card b{display:block;font-size:13px;color:var(--champagne)}
+.float-card small{font-size:10.5px;color:#b7ac9a}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* ============ شريط المميزات ============ */
+.features{background:#120f0c;border-block:1px solid rgba(201,162,75,.15);color:var(--champagne)}
+.features-inner{max-width:1200px;margin-inline:auto;padding:26px 6%;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{display:flex;align-items:center;gap:13px}
+.feature + .feature{border-inline-start:1px solid rgba(201,162,75,.14);padding-inline-start:22px}
+.feature-ic{
+  width:42px;height:42px;border-radius:50%;flex:none;
+  background:rgba(201,162,75,.1);border:1px solid rgba(201,162,75,.35);
+  display:flex;align-items:center;justify-content:center;
+}
+.feature-ic svg{width:20px;height:20px;stroke:var(--gold-l);fill:none}
+.feature b{display:block;font-size:14px}
+.feature span{font-size:11.5px;color:#a99e8c}
+
+/* ============ المنتجات ============ */
+.products{
+  padding:96px 0;
+  background:radial-gradient(1100px 420px at 50% -8%, rgba(201,162,75,.12), transparent 60%), var(--champagne);
+}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:40px}
+.filter{
+  padding:9px 24px;border-radius:999px;cursor:pointer;font-size:13px;
+  border:1px solid rgba(20,16,12,.25);background:transparent;color:#4a443c;transition:.25s;
+}
+.filter:hover{border-color:var(--royal)}
+.filter.active{background:var(--royal);color:var(--gold-l);border-color:var(--royal)}
+.products-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px;
+  max-width:1240px;margin-inline:auto;padding-inline:6%;
+}
+.product{
+  background:var(--paper);border:1px solid rgba(201,162,75,.28);
+  border-radius:18px;overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+.product:hover{transform:translateY(-8px);box-shadow:0 34px 60px -30px rgba(70,48,12,.4)}
+.product-photo{position:relative;aspect-ratio:3/4;overflow:hidden}
+.product-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .65s ease}
+.product:hover .product-photo img{transform:scale(1.07)}
+.tag{
+  position:absolute;top:14px;right:14px;z-index:2;
+  background:var(--grad-gold);color:#141210;
+  font-size:11px;font-weight:700;padding:5px 13px;border-radius:999px;
+  box-shadow:0 6px 16px -6px rgba(0,0,0,.4);
+}
+.product-info{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+.ptype{font-size:11px;letter-spacing:1.5px;color:var(--muted)}
+.product-info h3{font-family:'Amiri',serif;font-size:22px;font-weight:700;margin:6px 0 8px;line-height:1.4}
+.price{font-size:13px;color:var(--muted)}
+.price b{font-size:18px;color:var(--gold-d);font-weight:800}
+.price small{font-size:11px}
+.swatches{display:flex;gap:8px;margin:12px 0 16px}
+.swatches i{width:17px;height:17px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.product-info button{
+  margin-top:auto;width:100%;padding:12px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;
+  border:1px solid var(--royal);background:transparent;color:var(--royal);transition:.25s;
+}
+.product-info button:hover{background:var(--royal);color:var(--champagne)}
+
+/* ============ الحكاية ============ */
+.story{background:var(--royal);color:var(--champagne);padding:100px 0}
+.story-inner{
+  max-width:1200px;margin-inline:auto;padding-inline:6%;
+  display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;
+}
+.story h2{color:var(--champagne);font-family:'Amiri',serif;font-size:clamp(30px,3.6vw,46px);font-weight:700;line-height:1.5;margin-top:12px}
+.story p{color:#c9bfae;font-size:14.5px;line-height:2.15;margin:16px 0 0}
+.story-list{list-style:none;padding:0;margin:24px 0 28px}
+.story-list li{position:relative;padding-inline-start:24px;margin-bottom:11px;font-size:13.5px;color:#d9cfbd}
+.story-list li::before{content:'✦';position:absolute;inset-inline-start:0;color:var(--gold)}
+.story-frame{
+  position:relative;border:1px solid rgba(201,162,75,.4);border-radius:18px;
+  padding:14px;background:#171310;box-shadow:0 40px 80px -40px rgba(0,0,0,.8);
+}
+.story-frame .imgbox{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:linear-gradient(165deg,#1b263b,#0e0c0a)}
+.story-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story-chip{
+  position:absolute;bottom:28px;left:28px;
+  background:var(--grad-gold);color:#141210;font-size:11.5px;font-weight:700;
+  padding:7px 16px;border-radius:999px;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);
+}
+
+/* ============ تواصلي معنا ============ */
+.contact{
+  padding:92px 0;text-align:center;
+  background:radial-gradient(900px 420px at 50% 0%, rgba(201,162,75,.16), transparent 60%), #120f0c;
+  color:var(--champagne);
+}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:16px;color:var(--gold)}
+.orn::before,.orn::after{content:'';height:1px;width:64px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.contact h2{font-family:'Amiri',serif;font-size:clamp(32px,4vw,50px);font-weight:700;margin:8px 0 12px}
+.contact p{color:#bdb3a1;font-size:14px;line-height:2;max-width:520px;margin:0 auto}
+.contact-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:32px}
+.socials{display:flex;justify-content:center;gap:12px;margin-top:26px;flex-wrap:wrap}
+.socials a{border:1px solid rgba(201,162,75,.35);border-radius:999px;padding:9px 20px;font-size:12.5px;color:var(--gold-l);transition:.25s}
+.socials a:hover{background:rgba(201,162,75,.12)}
+
+/* ============ الفوتر ============ */
+footer{background:#0a0807;color:#bdb3a1;padding:56px 6% 24px}
+.footer-grid{max-width:1200px;margin-inline:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:44px}
+.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.footer-brand .brand-logo{width:46px;height:46px}
+.footer-brand .brand-name{font-size:21px}
+.footer-brand .brand-sub{font-size:8.5px}
+footer p{font-size:12.5px;line-height:2.1;margin:0;color:#8f877a}
+footer h4{font-size:13px;color:var(--gold-l);margin:0 0 12px;letter-spacing:.5px}
+footer a:hover{color:var(--gold-l)}
+.footer-links a{display:block;font-size:12.5px;padding-block:3px;color:#bdb3a1}
+.copyright{
+  max-width:1200px;margin:38px auto 0;padding-top:18px;
+  border-top:1px solid rgba(255,255,255,.07);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  font-size:11px;color:#6f6a61;
+}
+
+/* ============ المودال ============ */
+.modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,6,4,.74);backdrop-filter:blur(6px)}
+.modal.show{display:flex}
+.modal-box{
+  position:relative;width:min(820px,100%);max-height:92vh;
+  background:var(--paper);border-radius:20px;overflow:hidden;
+  display:grid;grid-template-columns:1fr 1fr;
+  box-shadow:0 60px 120px -40px rgba(0,0,0,.8);
+}
+.close{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:19px;line-height:1;cursor:pointer;color:var(--royal)}
+.modal-img{position:relative;min-height:380px;background:#111}
+.modal-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.modal-content{padding:34px;overflow-y:auto}
+.modal-content h2{font-family:'Amiri',serif;font-size:28px;font-weight:700;margin:8px 0 8px}
+.modal-content p{font-size:13.5px;line-height:2;color:var(--muted);margin:0 0 10px}
+.m-price{font-size:17px;font-weight:800;color:var(--gold-d)}
+.modal-content label{display:block;font-size:12px;font-weight:600;margin:14px 0 6px}
+.modal-content select,.modal-content input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px;color:var(--royal)}
+.modal-content select:focus,.modal-content input:focus{outline:2px solid rgba(201,162,75,.5);border-color:var(--gold)}
+.m-total{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:13px;border-top:1px dashed var(--line);font-size:13px}
+.m-total b{font-size:19px;color:var(--gold-d)}
+.modal-content .btn-gold{margin-top:18px;border-radius:12px;padding:14px;width:100%}
+.note{font-size:11px;color:var(--muted);margin-top:10px;text-align:center}
+
+/* ============ واتساب عائم ============ */
+.wa-float{
+  position:fixed;left:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;
+  background:var(--grad-gold);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 16px 34px -12px rgba(0,0,0,.5);transition:transform .25s;
+}
+.wa-float:hover{transform:scale(1.07)}
+.wa-float svg{width:28px;height:28px;fill:#141210}
+.wa-float::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid rgba(201,162,75,.55);animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.55);opacity:0}}
+
+/* ============ ظهور تدريجي ============ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ ريسبونسيف ============ */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;min-height:auto;padding-top:56px;padding-bottom:72px}
+  .hero-visual{padding-top:40px}
+  .story-inner{grid-template-columns:1fr;gap:44px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-grid>div:first-child{grid-column:1/-1}
+}
+@media(max-width:650px){
+  .nav-inner{height:68px}
+  .menu-btn{display:block}
+  .links{display:none;position:absolute;top:68px;right:0;left:0;flex-direction:column;gap:0;background:rgba(10,8,7,.98);border-bottom:1px solid rgba(201,162,75,.25);padding:8px 6% 16px}
+  .links.open{display:flex}
+  .links a{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+  .nav-cta{display:none}
+  .features-inner{grid-template-columns:1fr;gap:16px}
+  .feature + .feature{border:0;padding-inline-start:0;padding-top:16px;border-top:1px solid rgba(201,162,75,.14)}
+  .products{padding:66px 0}
+  .products-grid{grid-template-columns:1fr;gap:20px}
+  .story{padding:70px 0}
+  .contact{padding:70px 0}
+  .float-card{display:none}
+  .stamp-wrap{width:86px;height:86px;top:-10px;right:-4px}
+  .stamp-core{inset:22px}
+  .stamp-core svg{width:18px;height:18px}
+  .modal-box{grid-template-columns:1fr;overflow-y:auto}
+  .modal-img{min-height:0;height:230px}
+  .modal-content{padding:24px}
+  .wa-float{width:52px;height:52px;left:16px;bottom:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- شريط علوي -->
+<div class="topbar">
+  <svg class="icon" viewBox="0 0 24 24" style="fill:var(--gold);width:15px;height:15px"><path d="M3 17l2-9 5 4 2-7 2 7 5-4 2 9z"/><rect x="4" y="19" width="16" height="2" rx="1"/></svg>
+  <span>صاحبة السعادة — فخامة تليق بذوقك • شحن لجميع المحافظات</span>
+</div>
+
+<!-- الناف بار -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#home">
+      <span class="brand-logo">
+        <img src="https://scontent.fcai19-2.fna.fbcdn.net/v/t39.30808-1/813332590_1059886786886209_6178849341623895209_n.jpg?stp=dst-jpg_tt6&cstp=mx1254x1254&ctp=s200x200&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=2d3e12&_nc_ohc=SsaOoS_1ENMQ7kNvwFWvdWK&_nc_oc=AdrhPM3Zub9tjRQmt5Sul8V8qj1DIKhUE36kc1yWAs7hXS3GvZmUULJJ71pzXWXbdyI&_nc_zt=24&_nc_ht=scontent.fcai19-2.fna&_nc_gid=Prjx_EhHPVGsZUM1IXd8AQ&_nc_ss=72389&oh=00_AQUgxC0aDlUbldX9N6sG-pfKDpwINPb34WXplHJTUVyZcQ&oe=6B346A72" alt="صاحبة السعادة" onerror="this.style.display='none'">
+      </span>
+      <span>
+        <span class="brand-name">صاحبة السعادة</span>
+        <span class="brand-sub">SAHIBAT AL-SAADA</span>
+      </span>
+    </a>
+
+    <nav class="links" id="links">
+      <a href="#home">الرئيسية</a>
+      <a href="#products">التشكيلة</a>
+      <a href="#about">عن صاحبة السعادة</a>
+      <a href="#contact">تواصلي معنا</a>
+    </nav>
+
+    <a class="btn-gold nav-cta" href="#products">اطلبي الآن</a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="القائمة">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- الهيرو -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow light">✦ تشكيلة ٢٠٢٦ الجديدة ✦</span>
+      <h1>صاحبة <em>السعادة</em></h1>
+      <p class="hero-sub">
+        إسدالات وعبايات وأطقم مصممة بعناية، بخامات مختارة وتفاصيل راقية
+        تليق بكل مناسبة سعيدة… لأنك تستحقين أن تكوني صاحبة السعادة دائمًا.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-gold" href="#products">تسوّقي التشكيلة</a>
+        <a class="btn-ghost" href="https://wa.me/201000000000" target="_blank" rel="noopener">استفسري عبر واتساب</a>
+      </div>
+      <div class="hero-note">✦ <b>خامات مختارة بعناية</b> • تفصيل راقٍ • شحن سريع لكل المحافظات</div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="stamp-wrap" aria-hidden="true">
+        <div class="stamp-spin">
+          <svg viewBox="0 0 120 120">
+            <defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+            <text><textPath href="#circ" startOffset="0">SAHIBAT AL-SAADA ✦ NEW COLLECTION ✦</textPath></text>
+          </svg>
+        </div>
+        <div class="stamp-core">
+          <svg viewBox="0 0 24 24"><path d="M3 17l2-9 5 4 2-7 2 7 5-4 2 9z"/><rect x="4" y="19" width="16" height="2" rx="1"/></svg>
+        </div>
+      </div>
+
+      <div class="arch">
+        <div class="arch-ph">
+          <svg viewBox="0 0 24 24"><path d="M3 17l2-9 5 4 2-7 2 7 5-4 2 9z"/><rect x="4" y="19" width="16" height="2" rx="1"/></svg>
+          <span>صاحبة السعادة</span>
+        </div>
+        <img src="https://scontent.fcai19-2.fna.fbcdn.net/v/t39.30808-6/838790591_1078773188330902_4231415695224412258_n.jpg?stp=dst-jpg_tt6&cstp=mx843x1264&ctp=s843x1264&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Eyf_RUfVktEQ7kNvwFh-TS3&_nc_oc=AdrdoEcc1-zr-KIB-DBgeAP5RsLgp1GIUUKXDB8L_dUJNMzZJ0LcoU78RoAVjtOyhLg&_nc_zt=23&_nc_ht=scontent.fcai19-2.fna&_nc_gid=1IMNLmyaJhe-TZG6l4ljmg&_nc_ss=72389&oh=00_AQWYE1u2C-3sSpDeoSAUgLb4whIMBlia75FinrbZ9inTRQ&oe=6B34A05A" alt="طقم الكوت البيج من صاحبة السعادة" onerror="this.style.display='none'">
+      </div>
+
+      <div class="float-card">
+        <svg viewBox="0 0 24 24"><path d="M3 17l2-9 5 4 2-7 2 7 5-4 2 9z"/><rect x="4" y="19" width="16" height="2" rx="1"/></svg>
+        <div>
+          <b>تصاميم حصرية</b>
+          <small>خامات مختارة • إصدار محدود</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- شريط المميزات -->
+<div class="features">
+  <div class="features-inner">
+    <div class="feature reveal">
+      <span class="feature-ic">
+        <svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M12 3l2.4 6.4L21 12l-6.6 2.6L12 21l-2.4-6.4L3 12l6.6-2.6z"/></svg>
+      </span>
+      <div><b>خامات فاخرة</b><span>أقمشة مختارة بعناية فائقة</span></div>
+    </div>
+    <div class="feature reveal">
+      <span class="feature-ic">
+        <svg viewBox="0 0 24 24" stroke-width="1.6"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8.5L20 20M8.5 15.5L20 4"/></svg>
+      </span>
+      <div><b>تفصيل متقن</b><span>قصّات مريحة وأنيقة</span></div>
+    </div>
+    <div class="feature reveal">
+      <span class="feature-ic">
+        <svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+      </span>
+      <div><b>شحن سريع</b><span>لكل محافظات مصر</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- المنتجات -->
+<section class="products" id="products">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">✦ التشكيلة ✦</span>
+      <h2 class="sec-title">اختاري إطلالتك</h2>
+      <p class="sec-desc">تصاميم حصرية بخامات راقية — اضغطي على أي قطعة لطلبيها عبر واتساب.</p>
+    </div>
+
+    <div class="filters" id="filters"></div>
+    <div class="products-grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- الحكاية -->
+<section class="story" id="about">
+  <div class="story-inner">
+    <div class="reveal">
+      <span class="eyebrow light">✦ حكاية البراند ✦</span>
+      <h2>كل سيدة تستحق أن تكون<br><span style="color:var(--gold-l)">صاحبة السعادة</span></h2>
+      <p>
+        وُلدت «صاحبة السعادة» من شغف بالأناقة الهادئة والفخامة الحقيقية…
+        نختار كل خامة بعناية، ونصمم كل قطعة لتكون مريحة، راقية، وتليق
+        بكل لحظة سعيدة في حياتك.
+      </p>
+      <ul class="story-list">
+        <li>إسدالات وعبايات بخامات كريب فاخرة ودانتيل راقٍ</li>
+        <li>أطقم كوت بقصّات ملكية تناسب كل المناسبات</li>
+        <li>اهتمام بأدق التفاصيل من أول الخيط لآخر غرزة</li>
+      </ul>
+      <a class="btn-ghost" href="#contact">تواصلي معنا</a>
+    </div>
+
+    <div class="story-frame reveal">
+      <div class="imgbox">
+        <img src="https://scontent.fcai19-2.fna.fbcdn.net/v/t39.30808-6/544806621_754488104092747_1572197621702790519_n.jpg?stp=dst-jpg_tt6&cstp=mx908x1280&ctp=s908x1280&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=nQp5AZX4jbYQ7kNvwHvvDek&_nc_oc=AdrYes7LE6kuIXQivJMcBI5fEuwrhvQm-sXreWz7V1WzFlwALjyYBRKNY-eg5fMTAS0&_nc_zt=23&_nc_ht=scontent.fcai19-2.fna&_nc_gid=HWuRu79dqaaDRSduuEOIDA&_nc_ss=72389&oh=00_AQXrfptpHP4IWYbMCMGvfwc0OEfccJ2MvhdSU068pH8P5g&oe=6B349D32" alt="إسدال كريب كحلي من صاحبة السعادة" onerror="this.style.display='none'">
+      </div>
+      <span class="story-chip">من تشكيلة الإسدالات ✦</span>
+    </div>
+  </div>
+</section>
+
+<!-- تواصلي معنا -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="orn">✦</div>
+    <span class="eyebrow light">✦ إحنا قريبين منك ✦</span>
+    <h2>جاهزة تطلبي؟</h2>
+    <p>
+      تواصلي معنا على واتساب وهنساعدك تختاري المقاس واللون المناسب،
+      ونأكدلك تفاصيل الطلب والتوصيل.
+    </p>
+    <div class="contact-actions">
+      <a class="btn-gold" href="https://wa.me/201000000000" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" style="fill:#141210"><path d="M12 2a10 10 0 1 0 4.9 18.7L22 22l-1.4-4.9A10 10 0 0 0 12 2zm0 2a8 8 0 0 1 6.9 12l-.2.3.7 2.4-2.5-.7-.3.2A8 8 0 1 1 12 4zm-2.6 3.7c-.2 0-.5 0-.7.3-.2.3-.8.8-.8 1.9s.8 2.2 1 2.4c.1.2 1.6 2.5 4 3.4 2 .8 2.4.6 2.8.6.4 0 1.4-.5 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3-1.5-.7c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2c-.7-.6-1.1-1.3-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.4z"/></svg>
+        واتساب للطلبات
+      </a>
+      <a class="btn-ghost" href="tel:+201000000000">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg>
+        اتصل بينا
+      </a>
+    </div>
+    <div class="socials">
+      <a href="#" target="_blank" rel="noopener">فيسبوك</a>
+      <a href="#" target="_blank" rel="noopener">إنستجرام</a>
+      <a href="#" target="_blank" rel="noopener">تيك توك</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- الفوتر -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">
+        <span class="brand-logo">
+          <img src="https://scontent.fcai19-2.fna.fbcdn.net/v/t39.30808-1/813332590_1059886786886209_6178849341623895209_n.jpg?stp=dst-jpg_tt6&cstp=mx1254x1254&ctp=s200x200&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=2d3e12&_nc_ohc=SsaOoS_1ENMQ7kNvwFWvdWK&_nc_oc=AdrhPM3Zub9tjRQmt5Sul8V8qj1DIKhUE36kc1yWAs7hXS3GvZmUULJJ71pzXWXbdyI&_nc_zt=24&_nc_ht=scontent.fcai19-2.fna&_nc_gid=Prjx_EhHPVGsZUM1IXd8AQ&_nc_ss=72389&oh=00_AQUgxC0aDlUbldX9N6sG-pfKDpwINPb34WXplHJTUVyZcQ&oe=6B346A72" alt="" onerror="this.style.display='none'">
+        </span>
+        <span>
+          <span class="brand-name">صاحبة السعادة</span>
+          <span class="brand-sub">SAHIBAT AL-SAADA</span>
+        </span>
+      </div>
+      <p>فخامة تليق بذوقك — إسدالات وعبايات وأطقم بخامات مختارة وتفاصيل راقية.</p>
+    </div>
+    <div>
+      <h4>روابط سريعة</h4>
+      <div class="footer-links">
+        <a href="#home">الرئيسية</a>
+        <a href="#products">التشكيلة</a>
+        <a href="#about">من نحن</a>
+        <a href="#contact">تواصلي معنا</a>
+      </div>
+    </div>
+    <div>
+      <h4>تواصلي معنا</h4>
+      <p>واتساب: 01000000000<br>البريد: hello@sahibatalsaada.com<br>مصر</p>
+    </div>
+  </div>
+  <div class="copyright">
+    <span>© 2026 صاحبة السعادة — جميع الحقوق محفوظة</span>
+    <span>صُنع بحب 🤍</span>
+  </div>
+</footer>
+
+<!-- المودال -->
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal()" aria-label="إغلاق">×</button>
+    <div class="modal-img" id="mImgWrap">
+      <img id="mImg" src="" alt="صورة القطعة">
+    </div>
+    <div class="modal-content">
+      <span class="eyebrow">تفاصيل القطعة</span>
+      <h2 id="mName"></h2>
+      <p id="mDesc"></p>
+      <div class="m-price" id="mPrice"></div>
+
+      <label for="mColor">اختاري اللون</label>
+      <select id="mColor"></select>
+
+      <label for="mQty">الكمية</label>
+      <input id="mQty" type="number" min="1" step="1" value="1">
+
+      <div class="m-total">الإجمالي: <b><span id="mTotal">—</span> ج.م</b></div>
+
+      <button class="btn-gold" onclick="sendOrder()">اطلبي عبر واتساب</button>
+      <p class="note">سيتم فتح واتساب برسالة فيها تفاصيل اختيارك.</p>
+    </div>
+  </div>
+</div>
+
+<!-- واتساب عائم -->
+<a class="wa-float" href="https://wa.me/201000000000" target="_blank" rel="noopener" aria-label="واتساب">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 4.9 18.7L22 22l-1.4-4.9A10 10 0 0 0 12 2zm0 2a8 8 0 0 1 6.9 12l-.2.3.7 2.4-2.5-.7-.3.2A8 8 0 1 1 12 4zm-2.6 3.7c-.2 0-.5 0-.7.3-.2.3-.8.8-.8 1.9s.8 2.2 1 2.4c.1.2 1.6 2.5 4 3.4 2 .8 2.4.6 2.8.6.4 0 1.4-.5 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3-1.5-.7c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2c-.7-.6-1.1-1.3-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.4z"/></svg>
+</a>
+
+<script>
+/* ============ البيانات والصور ============ */
+const WA = '201000000000';
+
+const IMG_LOGO = 'https://scontent.fcai19-2.fna.fbcdn.net/v/t39.30808-1/813332590_1059886786886209_6178849341623895209_n.jpg?stp=dst-jpg_tt6&cstp=mx1254x1254&ctp=s200x200&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=2d3e12&_nc_ohc=SsaOoS_1ENMQ7kNvwFWvdWK&_nc_oc=AdrhPM3Zub9tjRQmt5Sul8V8qj1DIKhUE36kc1yWAs7hXS3GvZmUULJJ71pzXWXbdyI&_nc_zt=24&_nc_ht=scontent.fcai19-2.fna&_nc_gid=Prjx_EhHPVGsZUM1IXd8AQ&_nc_ss=72389&oh=00_AQUgxC0aDlUbldX9N6sG-pfKDpwINPb34WXplHJTUVyZcQ&oe=6B346A72';
+
+const PRODUCTS = [
+  {
+    id:'coat',
+    name:'طقم الكوت البيج الملكي',
+    type:'أطقم',
+    tag:'إصدار خاص',
+    desc:'طقم كوت بقصة ملكية وأزرار ذهبية، يتكوّن من كوت طويل مع بنطلون واسع — أناقة هادئة تصلح لكل المناسبات.',
+    variants:[
+      {
+        color:'بيج شامبانيا',
+        code:'#d9cdbd',
+        price:1850,
+        image:'https://scontent.fcai19-2.fna.fbcdn.net/v/t39.30808-6/838790591_1078773188330902_4231415695224412258_n.jpg?stp=dst-jpg_tt6&cstp=mx843x1264&ctp=s843x1264&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Eyf_RUfVktEQ7kNvwFh-TS3&_nc_oc=AdrdoEcc1-zr-KIB-DBgeAP5RsLgp1GIUUKXDB8L_dUJNMzZJ0LcoU78RoAVjtOyhLg&_nc_zt=23&_nc_ht=scontent.fcai19-2.fna&_nc_gid=1IMNLmyaJhe-TZG6l4ljmg&_nc_ss=72389&oh=00_AQWYE1u2C-3sSpDeoSAUgLb4whIMBlia75FinrbZ9inTRQ&oe=6B34A05A'
+      },
+      {
+        color:'كافيه دافئ',
+        code:'#8b6f5e',
+        price:1900,
+        image:'https://scontent.fcai19-2.fna.fbcdn.net/v/t39.30808-6/838790591_1078773188330902_4231415695224412258_n.jpg?stp=dst-jpg_tt6&cstp=mx843x1264&ctp=s843x1264&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Eyf_RUfVktEQ7kNvwFh-TS3&_nc_oc=AdrdoEcc1-zr-KIB-DBgeAP5RsLgp1GIUUKXDB8L_dUJNMzZJ0LcoU78RoAVjtOyhLg&_nc_zt=23&_nc_ht=scontent.fcai19-2.fna&_nc_gid=1IMNLmyaJhe-TZG6l4ljmg&_nc_ss=72389&oh=00_AQWYE1u2C-3sSpDeoSAUgLb4whIMBlia75FinrbZ9inTRQ&oe=6B34A05A'
+      }
+    ]
+  },
+  {
+    id:'navy',
+    name:'إسدال كريب كحلي فاخر',
+    type:'إسدال',
+    tag:'الأكثر مبيعًا',
+    desc:'إسدال من الكريب الممتاز بقصة انسيابية مريحة، مع تفاصيل كشكشة أنيقة على الصدر — اختيار مثالي للإطلالات الراقية.',
+    variants:[
+      {
+        color:'كحلي ملكي',
+        code:'#1b263b',
+        price:850,
+        image:'https://scontent.fcai19-2.fna.fbcdn.net/v/t39.30808-6/544806621_754488104092747_1572197621702790519_n.jpg?stp=dst-jpg_tt6&cstp=mx908x1280&ctp=s908x1280&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=nQp5AZX4jbYQ7kNvwHvvDek&_nc_oc=AdrYes7LE6kuIXQivJMcBI5fEuwrhvQm-sXreWz7V1WzFlwALjyYBRKNY-eg5fMTAS0&_nc_zt=23&_nc_ht=scontent.fcai19-2.fna&_nc_gid=HWuRu79dqaaDRSduuEOIDA&_nc_ss=72389&oh=00_AQXrfptpHP4IWYbMCMGvfwc0OEfccJ2MvhdSU068pH8P5g&oe=6B349D32'
+      }
+    ]
+  },
+  {
+    id:'taupe',
+    name:'إسدال موف مطعّم بالدانتيل',
+    type:'إسدال',
+    desc:'إسدال بدرجة الموف الهادئة، مطعّم بالدانتيل الفاخر عند الصدر مع تنورة مجمّعة ناعمة تمنحك حركة انسيابية جميلة.',
+    variants:[
+      {
+        color:'موف هادئ',
+        code:'#8c6f6a',
+        price:950,
+        image:'https://scontent.fcai19-2.fna.fbcdn.net/v/t39.30808-6/545536565_754487957426095_2744788267505902951_n.jpg?stp=dst-jpg_tt6&cstp=mx908x1280&ctp=s908x1280&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=2RTOKP9SlpIQ7kNvwEyCo-_&_nc_oc=AdqAWxkH0hDsSeFMdqmqFxDfvplcsSXsxs-YSDYEgEBqDgeL4CaYKd9wTRMgSqn7nTw&_nc_zt=23&_nc_ht=scontent.fcai19-2.fna&_nc_gid=WbgLl2s3r7_kar4TZPCjvA&_nc_ss=72389&oh=00_AQXKbK_cT3tSmqmtRuyDzkDWZoZsceeISWUkjF9HWtEbdw&oe=6B348B63'
+      }
+    ]
+  },
+  {
+    id:'burg',
+    name:'إسدال نبيتي بالدانتيل',
+    type:'إسدال',
+    desc:'إسدال نبيتي فاخر بتفاصيل دانتيل راقية على الصدر وطبقة كشكشة سفلية — لمسة ملكية تناسب كل مناسبة.',
+    variants:[
+      {
+        color:'نبيتي فاخر',
+        code:'#6b1d2a',
+        price:950,
+        image:'https://scontent.fcai19-2.fna.fbcdn.net/v/t39.30808-6/544837534_754487877426103_6137038934524918165_n.jpg?stp=dst-jpg_tt6&cstp=mx908x1280&ctp=s908x1280&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=ANB9uYIVBq8Q7kNvwH35KtC&_nc_oc=AdqQ11tkUM7oHt7_e3nWsEUeos_eqgVE3z48JncipIvN4djzEBoE1kJguxqifrg6lXA&_nc_zt=23&_nc_ht=scontent.fcai19-2.fna&_nc_gid=lwSo3lRJhEHkGnmhoS18aA&_nc_ss=72389&oh=00_AQV750Z2D35ixelpS35NTzTqGHrxe1rhSFoL4ONKD_AAYw&oe=6B348C71'
+      }
+    ]
+  },
+  {
+    id:'wine',
+    name:'إسدال عنابي فخم',
+    type:'إسدال',
+    tag:'جديد',
+    desc:'إسدال بدرجة العنابي الفاخرة وتفاصيل دانتيل أنيقة، بقصة واسعة ومريحة — إطلالة ساحرة لكل المناسبات.',
+    variants:[
+      {
+        color:'عنابي داكن',
+        code:'#7a1c2e',
+        price:980,
+        image:'https://scontent.fcai19-2.fna.fbcdn.net/v/t39.30808-6/544843079_754487907426100_3555703528101472383_n.jpg?stp=dst-jpg_tt6&cstp=mx908x1280&ctp=s908x1280&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=8DZ-_4Hdy6YQ7kNvwE1dRnA&_nc_oc=AdrU6bpDSs69wwdTMFG668EBXviSN8WfKYDQMHS81GZ-wDo0062Ig0tloF3tZj7U4Sc&_nc_zt=23&_nc_ht=scontent.fcai19-2.fna&_nc_gid=nGinDdznMsSqJEOgPdHe9Q&_nc_ss=72389&oh=00_AQUQ2TtoEjKRzXZ71nXfyXsO641q7F2ARC0kgRTg9lhZKQ&oe=6B3487ED'
+      }
+    ]
+  }
+];
+
+let activeFilter = 'الكل';
+let activeProduct = null;
+
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n).toLocaleString('ar-EG');
+
+/* ============ الفلاتر ============ */
+function renderFilters(){
+  const types = ['الكل', ...new Set(PRODUCTS.map(p => p.type))];
+  $('filters').innerHTML = types.map(t => `
+    <button class="filter ${t === activeFilter ? 'active' : ''}" data-t="${t}">${t}</button>
+  `).join('');
+  document.querySelectorAll('.filter').forEach(b => {
+    b.onclick = () => { activeFilter = b.dataset.t; renderFilters(); renderProducts(); };
+  });
+}
+
+/* ============ المنتجات ============ */
+function renderProducts(){
+  const list = activeFilter === 'الكل'
+    ? PRODUCTS
+    : PRODUCTS.filter(p => p.type === activeFilter);
+
+  $('grid').innerHTML = list.map(p => {
+    const v = p.variants[0];
+    const minPrice = Math.min(...p.variants.map(x => x.price));
+    return `
+      <article class="product reveal in">
+        <div class="product-photo" style="background:linear-gradient(165deg, ${v.code}, #0e0c0a 130%)">
+          ${p.tag ? `<span class="tag">${p.tag}</span>` : ''}
+          <img src="${v.image}" alt="${p.name}" loading="lazy"
+               referrerpolicy="no-referrer"
+               onerror="this.style.display='none'">
+        </div>
+        <div class="product-info">
+          <span class="ptype">${p.type}</span>
+          <h3>${p.name}</h3>
+          <div class="price">يبدأ من <b>${fmt(minPrice)}</b> <small>ج.م</small></div>
+          <div class="swatches">
+            ${p.variants.map(x => `<i style="background:${x.code}" title="${x.color}"></i>`).join('')}
+          </div>
+          <button onclick="openProduct('${p.id}')">عرض التفاصيل والطلب</button>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+/* ============ المودال ============ */
+function openProduct(id){
+  activeProduct = PRODUCTS.find(p => p.id === id);
+  if (!activeProduct) return;
+
+  $('mName').textContent = activeProduct.name;
+  $('mDesc').textContent = activeProduct.desc;
+
+  const sel = $('mColor');
+  sel.innerHTML = activeProduct.variants.map((v, i) =>
+    `<option value="${i}">${v.color} — ${fmt(v.price)} ج.م</option>`).join('');
+  sel.onchange = updateModal;
+
+  $('mQty').value = 1;
+  $('mQty').oninput = updateModal;
+
+  $('modal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+  updateModal();
+}
+
+function updateModal(){
+  if (!activeProduct) return;
+  const v = activeProduct.variants[+$('mColor').value] || activeProduct.variants[0];
+  const qty = Math.max(1, Math.floor(+$('mQty').value || 1));
+
+  const img = $('mImg');
+  img.referrerPolicy = 'no-referrer';
+  img.src = v.image;
+  img.style.display = '';
+  img.onerror = function(){ this.style.display = 'none'; };
+
+  $('mImgWrap').style.background = `linear-gradient(165deg, ${v.code}, #0e0c0a 130%)`;
+  $('mPrice').textContent = `${fmt(v.price)} ج.م / قطعة`;
+  $('mTotal').textContent = fmt(v.price * qty);
+}
+
+function closeModal(){
+  $('modal').classList.remove('show');
+  document.body.style.overflow = '';
+  activeProduct = null;
+}
+
+function sendOrder(){
+  if (!activeProduct) return;
+  const v = activeProduct.variants[+$('mColor').value];
+  const qty = Math.max(1, Math.floor(+$('mQty').value || 1));
+
+  const msg =
+`مرحباً صاحبة السعادة 👑
+أريد طلب:
+القطعة: ${activeProduct.name}
+اللون: ${v.color}
+الكمية: ${qty} قطعة
+الإجمالي التقريبي: ${fmt(v.price * qty)} ج.م`;
+
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+/* ============ القائمة الموبايل ============ */
+$('menuBtn').onclick = () => $('links').classList.toggle('open');
+document.querySelectorAll('#links a').forEach(a =>
+  a.onclick = () => $('links').classList.remove('open'));
+
+/* ============ الناف بار عند السكرول ============ */
+window.addEventListener('scroll', () => {
+  $('nav').classList.toggle('scrolled', window.scrollY > 10);
+}, { passive: true });
+
+/* ============ الظهور التدريجي ============ */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  });
+}, { threshold: .14 });
+
+function observeReveals(){
+  document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el));
+}
+
+/* ============ تشغيل ============ */
+renderFilters();
+renderProducts();
+observeReveals();
+</script>
+</body>
+</html>
